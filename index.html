@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowApp - AI-Powered Workflow Automation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-white">
+
+  <!-- NAVIGATION SECTION -->
+  <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-slate-900/40 border-b border-slate-700/50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg"></div>
+        <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">FlowApp</span>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" class="hover:text-blue-400 transition">Features</a>
+        <a href="#testimonials" class="hover:text-blue-400 transition">Reviews</a>
+        <a href="#cta" class="hover:text-blue-400 transition">Pricing</a>
+      </div>
+
+      <!-- CTA Button -->
+      <button class="hidden md:block px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition transform hover:scale-105">
+        Get Started
+      </button>
+
+      <!-- Hamburger Menu (Mobile) -->
+      <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">☰</button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-slate-800/80 backdrop-blur-md px-4 py-3 space-y-3">
+      <a href="#features" class="block hover:text-blue-400 transition">Features</a>
+      <a href="#testimonials" class="block hover:text-blue-400 transition">Reviews</a>
+      <a href="#cta" class="block hover:text-blue-400 transition">Pricing</a>
+      <button class="w-full px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen pt-20 flex flex-col items-center justify-center overflow-hidden">
+    <!-- Animated Background Orbs -->
+    <div class="absolute top-20 left-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+
+    <!-- Grid Background -->
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 opacity-80"></div>
+    
+    <!-- Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+      <!-- Animated Headline -->
+      <div class="space-y-2 mb-6 overflow-hidden">
+        <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+          <span class="inline-block animate-slide-up" style="animation-delay: 0s;">Build Better</span>
+          <br />
+          <span class="inline-block bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-slide-up" style="animation-delay: 0.1s;">Products Faster</span>
+        </h1>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="text-lg text-slate-300 mb-8 animate-slide-up max-w-2xl mx-auto" style="animation-delay: 0.2s;">
+        FlowApp uses AI-powered automation to help your team collaborate in real-time, automate workflows, and ship faster than ever before.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col md:flex-row gap-4 justify-center mb-16 animate-slide-up" style="animation-delay: 0.3s;">
+        <button class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition transform hover:scale-105">
+          Start Free Trial
+        </button>
+        <button class="px-8 py-3 border border-slate-500 rounded-lg font-semibold hover:bg-slate-800 transition">
+          Schedule Demo
+        </button>
+      </div>
+
+      <!-- Dashboard Preview -->
+      <div class="relative animate-scale-in">
+        <div class="bg-gradient-to-b from-slate-800 to-slate-900 rounded-lg border border-slate-700/50 p-1 backdrop-blur-sm shadow-2xl">
+          <div class="bg-slate-900 rounded-lg p-8 aspect-video flex items-center justify-center">
+            <div class="text-center">
+              <div class="inline-block text-4xl mb-4">📊</div>
+              <p class="text-slate-400">Dashboard Preview</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating Stats Cards -->
+        <div class="absolute -bottom-8 -left-8 bg-slate-800/80 backdrop-blur-sm border border-slate-700 rounded-lg p-4 shadow-lg animate-float">
+          <div class="text-2xl font-bold text-blue-400">+340%</div>
+          <div class="text-xs text-slate-400">Productivity Boost</div>
+        </div>
+        <div class="absolute -bottom-8 -right-8 bg-slate-800/80 backdrop-blur-sm border border-slate-700 rounded-lg p-4 shadow-lg animate-float" style="animation-delay: 1.5s;">
+          <div class="text-2xl font-bold text-purple-400">99.9%</div>
+          <div class="text-xs text-slate-400">Uptime</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="features" class="py-20 px-4 bg-gradient-to-b from-slate-950 to-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Powerful Features</h2>
+        <p class="text-slate-400 text-lg">Everything you need to build, collaborate, and scale</p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Large Card -->
+        <div class="md:col-span-2 md:row-span-2 bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-lg p-8 hover:border-blue-500 transition group cursor-pointer">
+          <div class="mb-4 text-4xl">⚡</div>
+          <h3 class="text-2xl font-bold mb-2">AI-Powered Automation</h3>
+          <p class="text-slate-400 mb-6">Automate repetitive tasks and workflows with intelligent AI that learns from your team's patterns.</p>
+          <div class="text-blue-400 group-hover:translate-x-2 transition">Learn more →</div>
+        </div>
+
+        <!-- Small Cards -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-lg p-6 hover:border-purple-500 transition">
+          <div class="text-3xl mb-3">🚀</div>
+          <h3 class="font-bold mb-2">Lightning Fast</h3>
+          <p class="text-slate-400 text-sm">Real-time processing with millisecond latency</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-lg p-6 hover:border-green-500 transition">
+          <div class="text-3xl mb-3">🔒</div>
+          <h3 class="font-bold mb-2">Bank-Level Security</h3>
+          <p class="text-slate-400 text-sm">Enterprise-grade encryption and compliance</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-lg p-6 hover:border-yellow-500 transition">
+          <div class="text-3xl mb-3">📈</div>
+          <h3 class="font-bold mb-2">Advanced Analytics</h3>
+          <p class="text-slate-400 text-sm">Deep insights into your workflow performance</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-lg p-6 hover:border-red-500 transition">
+          <div class="text-3xl mb-3">🔄</div>
+          <h3 class="font-bold mb-2">Real-time Sync</h3>
+          <p class="text-slate-400 text-sm">All changes instantly synchronized across team</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-lg p-6 hover:border-cyan-500 transition">
+          <div class="text-3xl mb-3">👥</div>
+          <h3 class="font-bold mb-2">Team Collaboration</h3>
+          <p class="text-slate-400 text-sm">Built for remote teams to work seamlessly</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section id="testimonials" class="py-20 px-4 bg-gradient-to-b from-slate-900 to-slate-950">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">What Users Love About FlowApp</h2>
+        <p class="text-slate-400 text-lg">Join thousands of teams improving their workflow</p>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-slate-800/60 backdrop-blur-sm border border-slate-700 rounded-lg p-8 hover:border-blue-500 transition transform hover:scale-105">
+          <div class="flex gap-1 mb-4">
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+          </div>
+          <p class="text-slate-300 mb-6">"FlowApp transformed how our team works together. We saved 20 hours per week on automation alone!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full"></div>
+            <div>
+              <div class="font-semibold">Sarah Chen</div>
+              <div class="text-sm text-slate-400">Product Manager, TechCorp</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (Middle - Offset) -->
+        <div class="bg-slate-800/60 backdrop-blur-sm border border-slate-700 rounded-lg p-8 hover:border-purple-500 transition transform hover:scale-105 md:translate-y-8">
+          <div class="flex gap-1 mb-4">
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+          </div>
+          <p class="text-slate-300 mb-6">"The AI-powered features are incredible. We went from manual processes to fully automated workflows in days."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full"></div>
+            <div>
+              <div class="font-semibold">Marcus Johnson</div>
+              <div class="text-sm text-slate-400">CEO, InnovateLabs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-slate-800/60 backdrop-blur-sm border border-slate-700 rounded-lg p-8 hover:border-pink-500 transition transform hover:scale-105">
+          <div class="flex gap-1 mb-4">
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+          </div>
+          <p class="text-slate-300 mb-6">"Best investment we made this year. The support team is fantastic and the platform keeps improving."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-500 rounded-full"></div>
+            <div>
+              <div class="font-semibold">Emily Rodriguez</div>
+              <div class="text-sm text-slate-400">Operations Director, StartupHub</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section id="cta" class="relative py-20 px-4 overflow-hidden">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-pink-600/20"></div>
+    <div class="absolute top-0 left-1/4 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-0 right-1/4 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 animate-slide-up">Ready to transform your workflow?</h2>
+      <p class="text-slate-300 text-lg mb-10 animate-slide-up" style="animation-delay: 0.1s;">Join thousands of teams already using FlowApp to build better products faster.</p>
+
+      <!-- Buttons -->
+      <div class="flex flex-col md:flex-row gap-4 justify-center mb-6 animate-slide-up" style="animation-delay: 0.2s;">
+        <button class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition transform hover:scale-105">
+          Start Free Trial
+        </button>
+        <button class="px-8 py-3 border border-slate-400 rounded-lg font-semibold hover:bg-slate-800 transition">
+          Schedule Demo
+        </button>
+      </div>
+
+      <!-- Support Text -->
+      <p class="text-slate-400 text-sm">No credit card required • 14-day free trial • Cancel anytime</p>
+    </div>
+  </section>
+
+  <!-- FOOTER SECTION -->
+  <footer class="border-t border-slate-700 bg-slate-950/50 py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <!-- Main Footer Content -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-6 h-6 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg"></div>
+            <span class="font-bold text-lg">FlowApp</span>
+          </div>
+          <p class="text-slate-400 text-sm">Building the future of team collaboration and automation.</p>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h4 class="font-semibold mb-4">Product</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+            <li><a href="#" class="hover:text-blue-400 transition">Features</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Pricing</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Security</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">API</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="font-semibold mb-4">Company</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+            <li><a href="#" class="hover:text-blue-400 transition">About</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Blog</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Careers</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="font-semibold mb-4">Legal</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+            <li><a href="#" class="hover:text-blue-400 transition">Privacy</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Terms</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Cookies</a></li>
+            <li><a href="#" class="hover:text-blue-400 transition">Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Social & Copyright -->
+      <div class="border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-slate-400 text-sm">© 2026 FlowApp. All rights reserved.</p>
+        <div class="flex gap-4 mt-4 md:mt-0">
+          <a href="#" class="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-blue-400 transition">f</a>
+          <a href="#" class="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-blue-400 transition">𝕏</a>
+          <a href="#" class="w-8 h-8 flex items-center justify-center text-slate-400 hover:text-blue-400 transition">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
